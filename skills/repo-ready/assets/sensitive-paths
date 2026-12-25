@@ -1,0 +1,25 @@
+# PRs touching these files are merged by the user, not by an agent.
+# One extended regular expression per line, case-insensitive, matched against the file path.
+
+# The rules and the gate itself
+^\.github/
+^\.githooks/
+^scripts/(merge-pr|ci)\.sh$
+(^|/)(AGENTS|CLAUDE|GEMINI)\.md$
+
+# Stored data
+(^|/)migrations?/
+\.sql$
+(^|/)schema\.prisma$
+
+# Login and permissions
+(^|[/_.-])(auth|authentication|authorization|login|oauth|session|permissions?)([/_.-]|$)
+
+# Payments
+(^|[/_.-])(payments?|billing|checkout|stripe|paypal)([/_.-]|$)
+
+# Secrets and deployment
+(^|/)\.env
+(^|[/_.-])(secrets?|credentials?|deploy|deployment)([/_.-]|$)
+(^|/)(Dockerfile|docker-compose[^/]*|compose\.ya?ml|vercel\.json|netlify\.toml|fly\.toml|wrangler\.(toml|jsonc?))$
+\.tf$

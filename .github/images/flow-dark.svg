@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">repo-ready</title>
+<desc id="d">A branch leaves main, passes a pull request, local checks and an independent review, then a striped gate, and joins main again. Changes requested by the review go back to the commit.</desc>
+<text x="40" y="72" font-size="56" font-weight="700" letter-spacing="-1.5" fill="#f0f6fc">repo-ready</text>
+<text x="40" y="112" font-size="25" fill="#9198a1">Your agents write the code. A gate guards main.</text>
+<g fill="none" stroke-linecap="round">
+<path d="M40 380H1160" stroke="#f0f6fc" stroke-width="8"/>
+<path d="M130 380C190 380 180 260 250 260H950C1020 260 1010 380 1070 380" stroke="#656c76" stroke-width="6"/>
+<path d="M750 232C740 160 320 160 303 226" stroke="#f0883e" stroke-width="3.5" stroke-dasharray="2 10"/>
+<path d="M293 214L302 229L315 217" stroke="#f0883e" stroke-width="3.5" stroke-linejoin="round"/>
+</g>
+<g fill="#0d1117" stroke="#f0f6fc" stroke-width="5"><circle cx="300" cy="260" r="14"/><circle cx="450" cy="260" r="14"/><circle cx="600" cy="260" r="14"/><circle cx="750" cy="260" r="14"/></g>
+<g fill="#f0f6fc"><circle cx="130" cy="380" r="12"/><circle cx="1070" cy="380" r="12"/></g>
+<clipPath id="arm"><rect x="888" y="208" width="24" height="104" rx="4"/></clipPath>
+<g clip-path="url(#arm)"><rect x="888" y="208" width="24" height="104" fill="#0d1117"/><path d="M880 232L920 208V226L880 250ZM880 268L920 244V262L880 286ZM880 304L920 280V298L880 322Z" fill="#f0883e"/></g>
+<rect x="888" y="208" width="24" height="104" rx="4" fill="none" stroke="#f0f6fc" stroke-width="4"/>
+<g font-size="23" fill="#f0f6fc" text-anchor="middle"><text x="300" y="309">commit</text><text x="450" y="309">pull request</text><text x="600" y="309">checks</text><text x="750" y="309">review</text><text x="900" y="343" font-weight="700">gate</text></g>
+<text x="526" y="164" font-size="21" fill="#f0883e" text-anchor="middle">changes requested</text>
+<text x="600" y="416" font-size="23" font-weight="700" fill="#f0f6fc" text-anchor="middle">main</text>
+</svg>

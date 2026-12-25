@@ -1,0 +1,32 @@
+#!/bin/sh
+# Blocks direct pushes to the main branch (creating it on an empty remote is allowed)
+# and pushes that contain secrets.
+# If the default branch has another name, add it to the pattern below.
+# shortcut: knows only common key formats; use gitleaks if a project handles other kinds.
+secrets='sk-(ant|proj|or)-[A-Za-z0-9_-]{16}|sk-[A-Za-z0-9]{32}|gh[pousr]_[A-Za-z0-9]{30}|github_pat_[A-Za-z0-9_]{30}|AKIA[0-9A-Z]{16}|AIza[A-Za-z0-9_-]{30}|xox[abprs]-[A-Za-z0-9-]{10}|[rs]k_live_[A-Za-z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|!env-file!$'
+
+while read -r _ local_sha remote_ref remote_sha; do
+  case $remote_ref in
+    refs/heads/main | refs/heads/master)
+      case $remote_sha in
+        *[!0]*)
+          echo "BLOCKED: open a pull request instead of pushing to ${remote_ref#refs/heads/} (see AGENTS.md)" >&2
+          exit 1 ;;
+      esac ;;
+  esac
+
+  case $local_sha in *[!0]*) ;; *) continue ;; esac # deleting a branch sends nothing
+  # Every outgoing commit, not only the final state; for merges, only lines new to both sides. Prints where, never the secret itself.
+  found=$(git log -p --cc -U0 --text --no-color --no-ext-diff --format='commit %h' "$local_sha" --not --remotes="$1" |
+    awk '/^commit / { c = $2 }
+         /^\+\+\+ / { f = substr($0, 7)
+                      if (f ~ /(^|\/)\.env(\.|$)/ && f !~ /\.example$/) print c ": " f "\t!env-file!"
+                      next }
+         /^\+/      { print c ": " f "\t" $0 }' |
+    grep -E -e "$secrets" | grep -v 'not-a-secret' | cut -f1 | sort -u)
+  if [ -n "$found" ]; then
+    echo "BLOCKED: possible secrets in these commits (see AGENTS.md):" >&2
+    echo "$found" >&2
+    exit 1
+  fi
+done
